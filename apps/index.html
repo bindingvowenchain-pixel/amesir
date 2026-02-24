@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apps | Hydra</title>
+  <meta name="description" content="an open source games site hosting 500+ games, useful utilities, powerful settings + a clean user interface">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#000;
+      color:#eee;
+      font-family:Arial,Helvetica,sans-serif;
+      min-height:100vh;
+      padding:30px 20px 60px;
+      position:relative;
+      overflow-x:hidden;
+    }
+    .red-glow {
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(180,0,0,0.18) 0%, transparent 60%),
+        radial-gradient(circle at 80% 70%, rgba(140,0,0,0.22) 0%, transparent 65%);
+      opacity:0.7;
+      animation:breathe 14s ease-in-out infinite alternate;
+    }
+    @keyframes breathe { 0% {opacity:0.55; transform:scale(1.02);} 100% {opacity:0.85; transform:scale(1.00);} }
+    h1 {
+      text-align:center;
+      font-size:4.2rem;
+      color:#000;
+      -webkit-text-stroke:2px #c00;
+      text-shadow:0 0 25px #c00, 0 0 50px #800;
+      margin:0 0 40px;
+      letter-spacing:-2px;
+      text-transform:uppercase;
+    }
+    #search {
+      display:block;
+      width:100%;
+      max-width:500px;
+      margin:0 auto 40px;
+      padding:14px 18px;
+      font-size:1.1rem;
+      background:#111;
+      color:#eee;
+      border:2px solid #600;
+      border-radius:8px;
+      outline:none;
+      transition:all 0.2s;
+    }
+    #search:focus { border-color:#c00; box-shadow:0 0 15px #c008; }
+    .button-container {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+      gap:28px;
+      max-width:1400px;
+      margin:0 auto;
+    }
+    .card-link { text-decoration:none; color:inherit; display:block; }
+    .card {
+      height:360px;
+      border-radius:12px;
+      overflow:hidden;
+      position:relative;
+      box-shadow:0 6px 20px rgba(0,0,0,0.7);
+      transition:transform 0.25s ease, box-shadow 0.25s ease;
+      cursor:pointer;
+    }
+    .card:hover { transform:translateY(-10px); box-shadow:0 16px 40px rgba(200,0,0,0.4); }
+    .card-bg {
+      position:absolute;
+      inset:0;
+      background-size:cover;
+      background-position:center;
+      filter:brightness(0.6);
+      transition:filter 0.4s;
+    }
+    .card:hover .card-bg { filter:brightness(0.85); }
+    .card-content {
+      position:absolute;
+      inset:0;
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      background:linear-gradient(to top, rgba(0,0,0,0.9) 30%, transparent 70%);
+    }
+    .card h2 {
+      font-size:1.6rem;
+      margin-bottom:10px;
+      color:#fff;
+      text-shadow:0 2px 6px #000;
+    }
+    .card p {
+      font-size:1rem;
+      line-height:1.4;
+      color:#ddd;
+      opacity:0.9;
+    }
+    .overlay {
+      position:absolute;
+      inset:0;
+      background:rgba(180,0,0,0.35);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding:30px;
+      opacity:0;
+      transition:opacity 0.35s ease;
+      text-align:center;
+    }
+    .card:hover .overlay { opacity:1; }
+    .overlay h2 {
+      font-size:2.1rem;
+      margin-bottom:16px;
+      -webkit-text-stroke:1px #000;
+      text-shadow:0 0 15px #c00;
+    }
+    .overlay p { font-size:1.15rem; max-width:90%; }
+    footer {
+      text-align:center;
+      margin-top:60px;
+      color:#555;
+      font-size:0.95rem;
+    }
+    @media (max-width:600px) {
+      h1 {font-size:3.2rem;}
+      .button-container {gap:20px;}
+      .card {height:320px;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="red-glow"></div>
+
+  <h1>APPS</h1>
+
+  <input type="text" id="search" placeholder="⌕ search apps..." autocomplete="off">
+
+  <div class="button-container">
+
+    <a target="_blank" href="ruffle/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>ruffle</h2>
+          <p>emulate thousands of flash games with ruffle! upload a file here and run it directly inside seraph</p>
+        </div>
+        <div class="card-content">
+          <h2>ruffle</h2>
+          <p>emulate thousands of flash games with ruffle! upload a file here and run it directly inside seraph</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="emulatorjs/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>emulatorjs</h2>
+          <p>run hundreds of roms from popular retro game consoles (for example: game boy advance, snes, game boy, nes, atari, nintendo ds, n64, atari 2600)</p>
+        </div>
+        <div class="card-content">
+          <h2>emulatorjs</h2>
+          <p>run hundreds of roms from popular retro game consoles (for example: game boy advance, snes, game boy, nes, atari, nintendo ds, n64, atari 2600)</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="fluidsim/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>webgl fluids</h2>
+          <p>a full fluid simulation ran entirely in webgl with support for mobile devices</p>
+        </div>
+        <div class="card-content">
+          <h2>webgl fluids</h2>
+          <p>a full fluid simulation ran entirely in webgl with support for mobile devices</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="thirtydollarwebsite/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>thirty dollar website</h2>
+          <p>a tool which can be used to make music entirely through meme sound effects and simple instruments</p>
+        </div>
+        <div class="card-content">
+          <h2>thirty dollar website</h2>
+          <p>a tool which can be used to make music entirely through meme sound effects and simple instruments</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="windows11/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>windows 11</h2>
+          <p>a recreation of windows 11 inside of react, which can be run through a web browser</p>
+        </div>
+        <div class="card-content">
+          <h2>windows 11</h2>
+          <p>a recreation of windows 11 inside of react, which can be run through a web browser</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="turbowarp/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>turbowarp</h2>
+          <p>a scratch mod which introduces lots of quality of life changes + compiles projects to javascript, making them run faster</p>
+        </div>
+        <div class="card-content">
+          <h2>turbowarp</h2>
+          <p>a scratch mod which introduces lots of quality of life changes + compiles projects to javascript, making them run faster</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="turbowarppkg/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>turbowarp packager</h2>
+          <p>a tool that converts scratch projects into HTML files, zip archives, or applications for windows, macos, and linux.</p>
+        </div>
+        <div class="card-content">
+          <h2>turbowarp packager</h2>
+          <p>a tool that converts scratch projects into HTML files, zip archives, or applications for windows, macos, and linux.</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="turbowarpunpkg/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>turbowarp unpackager</h2>
+          <p>a tool that unpackages html/zip files generated by turbowarp's packager, forkphorous or htmlfier into their original scratch project.</p>
+        </div>
+        <div class="card-content">
+          <h2>turbowarp unpackager</h2>
+          <p>a tool that unpackages html/zip files generated by turbowarp's packager, forkphorous or htmlfier into their original scratch project.</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="weavesilk/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>weavesilk</h2>
+          <p>a web application allowing you to create beautiful flowing artwork</p>
+        </div>
+        <div class="card-content">
+          <h2>weavesilk</h2>
+          <p>a web application allowing you to create beautiful flowing artwork</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="webretro/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>webretro</h2>
+          <p>upload roms/games directly to an assortment of older retro (1990-2000's) consoles</p>
+        </div>
+        <div class="card-content">
+          <h2>webretro</h2>
+          <p>upload roms/games directly to an assortment of older retro (1990-2000's) consoles</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="htmlcoder/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>html coder</h2>
+          <p>a fully functioning html code editor! upload from your device, or create static html pages from scratch</p>
+        </div>
+        <div class="card-content">
+          <h2>html coder</h2>
+          <p>a fully functioning html code editor! upload from your device, or create static html pages from scratch</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="v86/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>v86</h2>
+          <p>online emulation of x86-compatible cpu's and hardware - translated to webassembly for optimal performance</p>
+        </div>
+        <div class="card-content">
+          <h2>v86</h2>
+          <p>online emulation of x86-compatible cpu's and hardware - translated to webassembly for optimal performance</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="calculator/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>calculator</h2>
+          <p>a simple calculator, allowing you to perform simple addition, subtraction, multiplication and division</p>
+        </div>
+        <div class="card-content">
+          <h2>calculator</h2>
+          <p>a simple calculator, allowing you to perform simple addition, subtraction, multiplication and division</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="etchasketch/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>etch a sketch</h2>
+          <p>create digital pixel drawings - mimicking the experience of an etch-a-sketch with quality of life features</p>
+        </div>
+        <div class="card-content">
+          <h2>etch a sketch</h2>
+          <p>create digital pixel drawings - mimicking the experience of an etch-a-sketch with quality of life features</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="zipopener/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>zip opener</h2>
+          <p>directly upload and view/download individual files inside a zip archive</p>
+        </div>
+        <div class="card-content">
+          <h2>zip opener</h2>
+          <p>directly upload and view/download individual files inside a zip archive</p>
+        </div>
+      </div>
+    </a>
+
+    <a target="_blank" href="godoblocks/index.html" class="card-link">
+      <div class="card">
+        <div class="card-bg"></div>
+        <div class="overlay">
+          <h2>godoblocks</h2>
+          <p>a mimick of the 2005 roblox beta era - recreated entirely in godot</p>
+        </div>
+        <div class="card-content">
+          <h2>godoblocks</h2>
+          <p>a mimick of the 2005 roblox beta era - recreated entirely in godot</p>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <footer>
+    // all apps hosted on this website are complete copyright & property of their respective owners //
+  </footer>
+
+  <script>
+    // Real-time search
+    const searchInput = document.getElementById('search');
+    const cards = document.querySelectorAll('.card-link');
+
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const title = card.querySelector('h2').textContent.toLowerCase();
+        const desc  = card.querySelector('p').textContent.toLowerCase();
+        card.style.display = (title.includes(term) || desc.includes(term)) ? 'block' : 'none';
+      });
+    });
+
+    // Assign random vibrant colors
+    document.querySelectorAll('.card-bg').forEach(el => {
+      const hue = Math.floor(Math.random() * 360);
+      el.style.backgroundColor = `hsl(${hue}, 85%, 58%)`;
+    });
+  </script>
+
+</body>
+</html>
